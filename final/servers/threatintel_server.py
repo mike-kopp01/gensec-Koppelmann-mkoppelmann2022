@@ -1,8 +1,8 @@
 """Passive IOC enrichment over MCP stdio.
 
-From the final-project directory:
+From the final directory:
     uv run --locked python -m servers.threatintel_server --mock
-Remove --mock to use providers and keys from final-project/.env.
+Remove --mock to use providers and keys from final/.env.
 """
 
 import argparse
@@ -186,7 +186,7 @@ class ThreatIntel:
         key = self.keys.get(provider.key) if provider.key else None
         if provider.required and not key and not self.mock:
             label = "HIBP key (HIBP_API_KEY)" if source == "hibp_account" else provider.key
-            return self.result(source, "missing_key", message=f"This lookup requires {label} in final-project/.env.")
+            return self.result(source, "missing_key", message=f"This lookup requires {label} in final/.env.")
 
         request_headers = {"User-Agent": _USER_AGENT} | (headers or {})
         query = dict(params or {})

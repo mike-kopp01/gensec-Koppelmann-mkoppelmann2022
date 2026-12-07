@@ -132,7 +132,7 @@ def test_every_defense_tool_runs_locally(samples, tmp_path, monkeypatch):
                 assert result["dry_run"] is True
                 assert result["rule_count"] == 2
                 destination = Path(result["report"])
-                assert destination.parent == Path("final-project/reports")
+                assert destination.parent == Path("final/reports")
                 preview = (directory / destination.name).read_text(encoding="utf-8")
                 assert preview.startswith("# DRY RUN ONLY.")
                 assert all(rule in preview for rule in expected)
