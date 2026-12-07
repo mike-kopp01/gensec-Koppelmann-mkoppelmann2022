@@ -1,6 +1,6 @@
 import pytest
 
-from final.servers.defense_server import detect_anomalies, parse_log
+from servers.defense_server import detect_anomalies, parse_log
 
 
 def test_classic_and_iso_ssh_logs_preserve_line_numbers_and_normalize_time(samples):

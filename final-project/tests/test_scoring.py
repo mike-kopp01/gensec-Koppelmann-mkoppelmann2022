@@ -1,6 +1,6 @@
 import pytest
 
-from final.lib.scoring import score_risk
+from lib.scoring import score_risk
 
 
 def test_scores_sources_with_capped_corroboration_and_local_sightings():

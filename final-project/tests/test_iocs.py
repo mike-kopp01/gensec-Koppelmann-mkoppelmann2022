@@ -1,6 +1,6 @@
 import pytest
 
-from final.lib.iocs import IOC, defang, extract_iocs, parse_indicator, refang
+from lib.iocs import IOC, defang, extract_iocs, parse_indicator, refang
 
 
 def test_extracts_normalizes_and_deduplicates_all_indicator_types():

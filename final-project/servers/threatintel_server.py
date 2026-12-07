@@ -1,8 +1,8 @@
 """Passive IOC enrichment over MCP stdio.
 
-From the repo root:
-    uv run --with fastmcp --with httpx --with python-dotenv python -m final.servers.threatintel_server --mock
-Remove --mock to use providers and keys from final/.env.
+From the final-project directory:
+    uv run --locked python -m servers.threatintel_server --mock
+Remove --mock to use providers and keys from final-project/.env.
 """
 
 import argparse
@@ -24,11 +24,11 @@ import httpx
 from fastmcp import FastMCP
 from pydantic import SecretStr
 
-from final.lib.cache import TTLCache
-from final.lib.config import ENV_FILE, load_api_keys
-from final.lib.http import API_URLS, ThreatIntelHTTP
-from final.lib.iocs import IOC, defang, parse_indicator
-from final.lib.redaction import redact_secrets
+from lib.cache import TTLCache
+from lib.config import ENV_FILE, load_api_keys
+from lib.http import API_URLS, ThreatIntelHTTP
+from lib.iocs import IOC, defang, parse_indicator
+from lib.redaction import redact_secrets
 
 
 _FIXTURES = Path(__file__).with_name("fixtures") / "threatintel.json"
@@ -186,7 +186,7 @@ class ThreatIntel:
         key = self.keys.get(provider.key) if provider.key else None
         if provider.required and not key and not self.mock:
             label = "HIBP key (HIBP_API_KEY)" if source == "hibp_account" else provider.key
-            return self.result(source, "missing_key", message=f"This lookup requires {label} in final/.env.")
+            return self.result(source, "missing_key", message=f"This lookup requires {label} in final-project/.env.")
 
         request_headers = {"User-Agent": _USER_AGENT} | (headers or {})
         query = dict(params or {})

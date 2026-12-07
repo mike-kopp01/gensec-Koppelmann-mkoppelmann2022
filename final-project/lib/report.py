@@ -5,7 +5,7 @@ from html import escape
 from pathlib import Path
 from uuid import uuid4
 
-from final.lib.scoring import RiskScore, score_risk
+from lib.scoring import RiskScore, score_risk
 
 
 @dataclass(frozen=True)

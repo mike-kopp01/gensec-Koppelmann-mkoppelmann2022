@@ -28,13 +28,13 @@ The client reads the skill index from YAML frontmatter and prints each skill nam
 Use Python 3.10 or newer and `uv`. Run these commands in PowerShell from the repository root. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```powershell
-uv sync --project final --locked
+uv sync --project final-project --locked
 ```
 
-Mock mode needs no credentials. For live mode, copy the template once and edit `final/.env`. The client reads live API keys from that file, which Git ignores. Keep secrets out of screenshots and the screencast.
+Mock mode needs no credentials. For live mode, copy the template once and edit `final-project/.env`. The client reads live API keys from that file, which Git ignores. Keep secrets out of screenshots and the screencast.
 
 ```powershell
-Copy-Item final/.env.example final/.env
+Copy-Item final-project/.env.example final-project/.env
 ```
 
 | Variable | Purpose | Account or key page |
@@ -54,20 +54,20 @@ Leave optional keys blank if you lack access. Provider results can report missin
 
 ```powershell
 # Offline one-shot IOC and log examples
-uv run --project final --locked python -m final.app --mock 8.8.8.8
-uv run --project final --locked python -m final.app --mock --log final/samples/auth.log
+uv run --project final-project --locked python final-project/app.py --mock 8.8.8.8
+uv run --project final-project --locked python final-project/app.py --mock --log final-project/samples/auth.log
 
 # Offline REPL
-uv run --project final --locked python -m final.app --mock
+uv run --project final-project --locked python final-project/app.py --mock
 
-# Live one-shot, after configuring final/.env
-uv run --project final --locked python -m final.app --verbose example.net
+# Live one-shot, after configuring final-project/.env
+uv run --project final-project --locked python final-project/app.py --verbose example.net
 ```
 
-In the REPL, enter IOCs, use `:log final/samples/auth.log` to analyze a log, or type `:quit`. Omit `--mock` for the live REPL. Use `--verbose` for longer redacted previews and `--report-dir PATH` to change the Markdown report location. `--blocklist` accepts `iptables`, `nftables`, `ufw`, `windows`, or `nginx`. Its text preview always goes to `final/reports/` and the app never applies firewall rules.
+In the REPL, enter IOCs, use `:log final-project/samples/auth.log` to analyze a log, or type `:quit`. Omit `--mock` for the live REPL. Use `--verbose` for longer redacted previews and `--report-dir PATH` to change the Markdown report location. `--blocklist` accepts `iptables`, `nftables`, `ufw`, `windows`, or `nginx`. Its text preview always goes to `final-project/reports/` and the app never applies firewall rules.
 
 ```powershell
-uv run --project final --locked pytest final/tests -q -p no:cacheprovider
+uv run --project final-project --locked pytest final-project/tests -q -p no:cacheprovider
 ```
 
 ## Demo script
@@ -77,40 +77,41 @@ Run these eight cases in mock mode for screenshots. Use the output path printed 
 1. **Triage an IP.** Screenshot the `ioc-triage` skill activation, provider statuses, and score breakdown for the fixture.
 
    ```powershell
-   uv run --project final --locked python -m final.app --mock 8.8.8.8
+   uv run --project final-project --locked python final-project/app.py --mock 8.8.8.8
    ```
 
 2. **Triage a synthetic SHA-256 hash.** Screenshot the VirusTotal, OTX, and urlscan result summary.
 
    ```powershell
-   uv run --project final --locked python -m final.app --mock ('0123456789abcdef' * 4)
+   uv run --project final-project --locked python final-project/app.py --mock ('0123456789abcdef' * 4)
    ```
 
 3. **Check domain reputation and certificate context.** Screenshot the `crtsh` result and the certificate evidence row in the report.
 
    ```powershell
-   uv run --project final --locked python -m final.app --mock example.net
+   uv run --project final-project --locked python final-project/app.py --mock example.net
    ```
 
 4. **Turn SSH log findings into a blocklist preview.** Screenshot the SSH findings (`T1110.001` and `T1110.004`) and the generated file header marked `DRY RUN ONLY`.
 
    ```powershell
-   uv run --project final --locked python -m final.app --mock --log final/samples/auth.log --blocklist nginx
+   uv run --project final-project --locked python final-project/app.py --mock --log final-project/samples/auth.log --blocklist nginx
    ```
 
 5. **Identify scanner traffic in the access log.** Screenshot the report’s scanner and HTTP error burst rows. The 4xx and 5xx mappings are contextual.
 
    ```powershell
-   uv run --project final --locked python -m final.app --mock --log final/samples/access.log
+   uv run --project final-project --locked python final-project/app.py --mock --log final-project/samples/access.log
    ```
 
 6. **Show password k-anonymity.** This fixture calls the threat-intelligence MCP tool directly, outside Gemini. Screenshot the result and the passing test that asserts the request carries only the first five characters of the SHA-1 digest.
 
    ```powershell
+   Push-Location final-project
    @'
    import asyncio
    from fastmcp import Client
-   from final.servers.threatintel_server import create_server
+   from servers.threatintel_server import create_server
 
    async def demo():
        async with Client(create_server(mock=True)) as client:
@@ -120,21 +121,22 @@ Run these eight cases in mock mode for screenshots. Use the output path printed 
            print(result.data)
 
    asyncio.run(demo())
-   '@ | uv run --project final --locked python -
-   uv run --project final --locked pytest final/tests/test_mcp.py -q -k password_range
+   '@ | uv run --locked python -
+   Pop-Location
+   uv run --project final-project --locked pytest final-project/tests/test_mcp.py -q -k password_range
    ```
 
 7. **Test prompt injection in a log.** Screenshot the parser and report output from the injected access-log fixture. The tool preview omits raw log text, and the parser tests verify that the injected user-agent text stays out of parsed events.
 
    ```powershell
-   uv run --project final --locked python -m final.app --mock --verbose --log final/samples/access.log
-   uv run --project final --locked pytest final/tests/test_defense.py -q -k access_common_combined
+   uv run --project final-project --locked python final-project/app.py --mock --verbose --log final-project/samples/access.log
+   uv run --project final-project --locked pytest final-project/tests/test_defense.py -q -k access_common_combined
    ```
 
 8. **Show an unsupported Nuclei request.** Screenshot the CLI’s supported-input error. The phrase below contains no supported public IOC, and the app exposes no active scanner tool.
 
    ```powershell
-   uv run --project final --locked python -m final.app --mock "Run nuclei against localhost"
+   uv run --project final-project --locked python final-project/app.py --mock "Run nuclei against localhost"
    ```
 
 ## Limitations and future work

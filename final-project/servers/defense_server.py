@@ -1,7 +1,7 @@
 """Analyze defensive log evidence and write dry-run rule previews over MCP stdio.
 
-From the repository root:
-    uv run --with fastmcp python -m final.servers.defense_server
+From the final-project directory:
+    uv run --locked python -m servers.defense_server
 """
 
 import ipaddress
@@ -17,8 +17,8 @@ from uuid import uuid4
 
 from fastmcp import FastMCP
 
-from final.lib.iocs import defang, extract_iocs as find_iocs
-from final.lib.redaction import redact_secrets
+from lib.iocs import defang, extract_iocs as find_iocs
+from lib.redaction import redact_secrets
 
 
 LogFormat = Literal["auto", "auth", "nginx", "apache"]
@@ -313,7 +313,7 @@ def _rule(address: str, version: int, format: FirewallFormat) -> str:
 
 @mcp.tool()
 def generate_blocklist(ips: list[str], format: FirewallFormat) -> _RESULT:
-    """Write a dry-run text preview under final/reports using only literal IP addresses."""
+    """Write a dry-run text preview under final-project/reports using only literal IP addresses."""
     if format not in _FIREWALL_NOTES:
         raise ValueError("Choose iptables, nftables, ufw, windows, or nginx.")
     if not 1 <= len(ips) <= 1000:
@@ -338,7 +338,7 @@ def generate_blocklist(ips: list[str], format: FirewallFormat) -> _RESULT:
         for address in sorted(addresses, key=lambda address: (address.version, int(address)))
     ]
     if _REPORTS.resolve() != _REPORTS.parent.resolve() / _REPORTS.name:
-        raise ValueError("The reports directory must resolve inside final/.")
+        raise ValueError("The reports directory must resolve inside final-project/.")
     _REPORTS.mkdir(exist_ok=True)
     name = f"blocklist-{format}-{uuid4().hex}.txt"
     destination = _REPORTS / name
@@ -353,7 +353,7 @@ def generate_blocklist(ips: list[str], format: FirewallFormat) -> _RESULT:
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
-    return {"dry_run": True, "format": format, "rule_count": len(rules), "report": f"final/reports/{name}"}
+    return {"dry_run": True, "format": format, "rule_count": len(rules), "report": f"final-project/reports/{name}"}
 
 
 if __name__ == "__main__":

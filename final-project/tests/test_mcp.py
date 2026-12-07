@@ -7,8 +7,8 @@ import httpx
 from fastmcp import Client
 from pydantic import SecretStr
 
-from final.lib.http import ThreatIntelHTTP
-from final.servers import defense_server, threatintel_server
+from lib.http import ThreatIntelHTTP
+from servers import defense_server, threatintel_server
 
 
 def test_password_range_only_sends_five_hash_characters(monkeypatch, caplog):
@@ -132,7 +132,7 @@ def test_every_defense_tool_runs_locally(samples, tmp_path, monkeypatch):
                 assert result["dry_run"] is True
                 assert result["rule_count"] == 2
                 destination = Path(result["report"])
-                assert destination.parent == Path("final/reports")
+                assert destination.parent == Path("final-project/reports")
                 preview = (directory / destination.name).read_text(encoding="utf-8")
                 assert preview.startswith("# DRY RUN ONLY.")
                 assert all(rule in preview for rule in expected)
