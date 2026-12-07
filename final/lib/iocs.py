@@ -74,6 +74,14 @@ def extract_iocs(text: str) -> list[IOC]:
     return list(indicators)
 
 
+def parse_indicator(value: str) -> IOC | None:
+    """Normalize one complete indicator and reject partial matches."""
+    text = refang(value.strip())
+    if not _IOCS.fullmatch(text):
+        return None
+    return next(iter(extract_iocs(text)), None)
+
+
 def _parse_ip(value: str) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
     try:
         return ipaddress.ip_address(value.removeprefix("[").removesuffix("]"))

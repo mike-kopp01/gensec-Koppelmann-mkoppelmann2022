@@ -1,0 +1,158 @@
+{
+  "virustotal": {
+    "ip_addresses": {
+      "status_code": 200,
+      "body": {
+        "data": {
+          "attributes": {
+            "last_analysis_stats": {
+              "harmless": 60,
+              "malicious": 4,
+              "suspicious": 1,
+              "undetected": 10
+            },
+            "reputation": -2,
+            "last_analysis_date": 1700000000
+          }
+        }
+      }
+    },
+    "domains": {
+      "status_code": 200,
+      "body": {
+        "data": {
+          "attributes": {
+            "last_analysis_stats": {
+              "harmless": 60,
+              "malicious": 2,
+              "suspicious": 1,
+              "undetected": 10
+            },
+            "reputation": -1,
+            "last_analysis_date": 1700000000
+          }
+        }
+      }
+    },
+    "urls": {
+      "status_code": 200,
+      "body": {
+        "data": {
+          "attributes": {
+            "last_analysis_stats": {
+              "harmless": 60,
+              "malicious": 5,
+              "suspicious": 1,
+              "undetected": 10
+            },
+            "reputation": -4,
+            "last_analysis_date": 1700000000
+          }
+        }
+      }
+    },
+    "files": {
+      "status_code": 200,
+      "body": {
+        "data": {
+          "attributes": {
+            "last_analysis_stats": {
+              "harmless": 60,
+              "malicious": 9,
+              "suspicious": 1,
+              "undetected": 10
+            },
+            "reputation": -5,
+            "last_analysis_date": 1700000000
+          }
+        }
+      }
+    }
+  },
+  "abuseipdb": {
+    "status_code": 200,
+    "body": {
+      "data": {
+        "abuseConfidenceScore": 65,
+        "totalReports": 18,
+        "numDistinctUsers": 4,
+        "lastReportedAt": "2023-11-14T00:00:00Z"
+      }
+    }
+  },
+  "greynoise": {
+    "status_code": 200,
+    "body": {
+      "noise": true,
+      "riot": false,
+      "classification": "unknown",
+      "name": "Fixture Network",
+      "last_seen": "2023-11-14"
+    }
+  },
+  "otx": {
+    "status_code": 200,
+    "body": {
+      "pulse_info": {
+        "count": 1,
+        "pulses": [
+          {
+            "id": "fixture-pulse",
+            "name": "Synthetic pulse for offline demo",
+            "modified": "2023-11-14"
+          }
+        ]
+      }
+    }
+  },
+  "shodan": {
+    "status_code": 200,
+    "body": {
+      "org": "Fixture Network",
+      "isp": "Fixture ISP",
+      "asn": "AS64496",
+      "country_code": "ZZ",
+      "last_update": "2023-11-14"
+    }
+  },
+  "urlscan": {
+    "status_code": 200,
+    "body": {
+      "results": [
+        {
+          "task": {
+            "uuid": "00000000-0000-4000-8000-000000000001",
+            "time": "2023-11-14T00:00:00Z"
+          },
+          "page": {
+            "domain": "example.net",
+            "status": "200"
+          }
+        }
+      ]
+    }
+  },
+  "hibp_account": {
+    "status_code": 200,
+    "body": [
+      {
+        "Name": "SiftfolioSyntheticDemo"
+      }
+    ]
+  },
+  "hibp_password": {
+    "067D7": "1F1DEA189461C157E30B3DA18DFCBC03416:27"
+  },
+  "crtsh": {
+    "status_code": 200,
+    "body": [
+      {
+        "id": 1,
+        "entry_timestamp": "2023-11-14",
+        "issuer_name": "Fixture CA",
+        "not_before": "2023-11-14",
+        "not_after": "2024-11-14"
+      }
+    ]
+  }
+}
