@@ -1,0 +1,6 @@
+Generated for Michael Koppelmann (Z23649817)
+
+# DRY RUN ONLY. These rules have not been applied.
+# Each deny directive belongs inside the intended nginx configuration context.
+deny 198.51.100.23;
+deny 203.0.113.44;
