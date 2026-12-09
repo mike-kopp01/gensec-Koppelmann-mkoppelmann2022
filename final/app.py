@@ -1,3 +1,7 @@
+# Author: Michael Koppelmann
+# Z-number: Z23649817
+# Course: GenSec — Final Project (Siftfolio)
+
 """Siftfolio MCP client. From the repo root, run uv run --project final --locked python final/app.py."""
 
 import argparse

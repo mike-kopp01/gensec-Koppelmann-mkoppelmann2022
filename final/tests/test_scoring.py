@@ -1,3 +1,7 @@
+# Author: Michael Koppelmann
+# Z-number: Z23649817
+# Course: GenSec — Final Project (Siftfolio)
+
 import pytest
 
 from lib.scoring import score_risk

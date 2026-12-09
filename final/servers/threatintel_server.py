@@ -1,3 +1,7 @@
+# Author: Michael Koppelmann
+# Z-number: Z23649817
+# Course: GenSec — Final Project (Siftfolio)
+
 """Passive IOC enrichment over MCP stdio.
 
 From the final directory:

@@ -1,3 +1,7 @@
+# Author: Michael Koppelmann
+# Z-number: Z23649817
+# Course: GenSec — Final Project (Siftfolio)
+
 """Project untrusted tool data into structured evidence and render a triage report."""
 
 from dataclasses import dataclass

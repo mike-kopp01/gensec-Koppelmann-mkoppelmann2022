@@ -1,3 +1,7 @@
+# Author: Michael Koppelmann
+# Z-number: Z23649817
+# Course: GenSec — Final Project (Siftfolio)
+
 """Deterministic indicator priority scoring with source attribution."""
 
 from collections.abc import Mapping

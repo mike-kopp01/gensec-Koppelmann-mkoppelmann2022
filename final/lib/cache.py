@@ -1,3 +1,7 @@
+# Author: Michael Koppelmann
+# Z-number: Z23649817
+# Course: GenSec — Final Project (Siftfolio)
+
 """Persistent, namespaced TTL cache for JSON-compatible provider results."""
 
 import json

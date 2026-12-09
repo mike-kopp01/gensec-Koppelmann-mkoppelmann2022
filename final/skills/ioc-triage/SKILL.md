@@ -3,6 +3,12 @@ name: ioc-triage
 description: Use when the case contains IPs, domains, URLs, hashes, or email domains that need reputation and evidence-based triage.
 ---
 
+<!--
+Author: Michael Koppelmann
+Z-number: Z23649817
+Course: GenSec — Final Project (Siftfolio)
+-->
+
 # IOC triage
 
 - Start with `enrich_indicator` for each approved indicator ID. Use individual lookups only to fill a relevant evidence gap.

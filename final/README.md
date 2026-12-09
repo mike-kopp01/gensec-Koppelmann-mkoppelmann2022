@@ -1,5 +1,7 @@
 # Siftfolio
 
+**Author:** Michael Koppelmann (Z23649817)
+
 Siftfolio is a defensive threat-intelligence and incident-triage CLI. Give it IPs, domains, URLs, file hashes, email addresses, or a local log. It gathers reputation evidence, detects patterns in SSH and web logs, and writes a Markdown report with a verdict, a 0–100 score and source breakdown, evidence, MITRE ATT&CK mappings, recommended actions, and unavailable sources. Email inputs are reduced to domains in the agent workflow.
 
 ## How it builds on the labs

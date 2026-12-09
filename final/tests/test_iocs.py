@@ -1,3 +1,7 @@
+# Author: Michael Koppelmann
+# Z-number: Z23649817
+# Course: GenSec — Final Project (Siftfolio)
+
 import pytest
 
 from lib.iocs import IOC, defang, extract_iocs, parse_indicator, refang
